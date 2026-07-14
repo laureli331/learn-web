@@ -1,10 +1,12 @@
-﻿# 刷题网站项目信息
+# 刷题网站项目信息
 
 ## 项目概况
 
-个人学习工具。用户上传文件或搜索内容，AI 自动提取知识点生成选择题/判断题题库，在浏览器端完成模拟考试式刷题。
+个人学习工具。上传文件或搜索内容，AI 自动提取知识点生成选择题/判断题题库，在浏览器端完成模拟考试式刷题。
 
-- **项目根目录**：`D:\laureli\Documents\learn web`
+- **项目根目录**：`D:\laureli\Documents\learn web`（开发目录）
+- **GitHub 仓库**：`D:\laureli\Documents\learn_web`（git 仓库）
+- **GitHub 远程**：https://github.com/laureli331/learn_web
 - **前端代码**：`quiz-platform/`（Vue 3 + Vite）
 - **设计文档**：`docs/superpowers/specs/2026-07-11-coding-quiz-platform-design.md`
 
@@ -22,17 +24,6 @@
 | 数据存储 | localStorage | 纯前端本地存储 |
 | UI 风格 | 玻璃态（Glassmorphism） | 白灰蓝低饱和配色 |
 | 字体 | 微软雅黑 | Microsoft YaHei |
-
----
-
-## 页面结构（4 页）
-
-| 页面 | 路由 | 说明 |
-|------|------|------|
-| 题库概览 | `/` | 统计卡片、题库列表、生成入口、最近练习 |
-| 刷题 | `/quiz` | 单题显示、选项选择、进度条、答题卡 |
-| 答题结果 | `/result` | 正确率统计、每题回顾、错题解析 |
-| 错题本 | `/wrongbook` | 错题列表、按知识点分组、重做 |
 
 ---
 
@@ -60,8 +51,7 @@ box-shadow: 0 2px 16px rgba(0,0,0,0.015);
 ### 规则
 
 - 无 emoji，使用 SVG 图标
-- 无渐变（除进度条和生成题库卡片背景有细微渐变外）
-- 低饱和度配色，避免鲜艳的红绿色
+- 低饱和度配色
 - 卡片圆角 14px，按钮圆角 10px
 - 进度条 12px 高，带渐变
 
@@ -84,13 +74,58 @@ box-shadow: 0 2px 16px rgba(0,0,0,0.015);
 3. 全部提交前不显示答案
 4. 提交后显示结果页
 5. 错题自动录入错题本
-6. 题库不足 100 题则有多少出多少
 
 ### 错题本
 
-- 自动收集所有错题，按 AI 生成的知识点标签分组
-- 支持组卷重做（每知识点抽题）或全部重做
-- 用户可编辑知识点标签
+- 自动收集所有错题，按知识标签分组
+- 支持全部重做、组卷重做、按知识点重做
+
+---
+
+## 当前项目状态（2026-07-14）
+
+### 已完成
+
+- [x] 项目搭建 + 页面框架（Vue 3 + Vite + 4 页面组件 + UI）
+- [x] 数据层（localStorage CRUD：题库/题目/错题本的增删改查与持久化）
+- [x] 题库生成（DeepSeek API + 上传文件/粘贴链接/搜索 + OCR）
+- [x] 刷题引擎（随机出题、答题卡、提交后显示解析、错题自动收录）
+- [x] 结果页 + 错题本（正确率统计、每题回顾、按知识点分组重做）
+- [x] 搜索代理（Cloudflare Worker 已部署：https://search-proxy.laureli.workers.dev）
+- [x] GitHub 推送（仓库：https://github.com/laureli331/learn_web）
+- [x] README 文档
+
+### 部署状态
+
+| 组件 | 状态 | 地址 |
+|------|------|------|
+| 前端 | 本地运行 | 双击 start.bat，访问 http://localhost:5173 |
+| 搜索代理 | 已部署 | https://search-proxy.laureli.workers.dev |
+| AI 接口 | DeepSeek API | 首页右侧输入 Key 保存 |
+
+---
+
+## 如何开发
+
+### 方式一：一键启动（推荐）
+
+双击 quiz-platform\start.bat，浏览器打开 http://localhost:5173
+
+### 方式二：命令行启动
+
+```
+cd quiz-platform
+npm run dev
+```
+
+### Git 工作流
+
+```
+cd D:\laureli\Documents\learn_web
+git add .
+git commit -m "描述你的更改"
+git push
+```
 
 ---
 
@@ -98,76 +133,10 @@ box-shadow: 0 2px 16px rgba(0,0,0,0.015);
 
 ```json
 {
-  "quizzes": [
-    {
-      "id": "uuid",
-      "name": "JavaScript 基础",
-      "source": "upload | search",
-      "sourceName": "笔记.pdf",
-      "createdAt": "2026-07-10",
-      "tags": ["算法", "CSS"],
-      "questions": [
-        {
-          "id": "uuid",
-          "type": "choice | judgment",
-          "question": "题目文本",
-          "options": ["A", "B", "C", "D"],
-          "answer": 0,
-          "explanation": "解析文本",
-          "tag": "算法",
-          "userAnswer": null
-        }
-      ]
-    }
-  ],
-  "wrongAnswers": [
-    { "questionId": "uuid", "quizId": "uuid", "userAnswer": 2, "tag": "算法", "wrongAt": "2026-07-10" }
-  ],
-  "uploadHistory": [
-    { "id": "uuid", "fileName": "笔记.pdf", "type": "file | search", "createdAt": "2026-07-10", "quizId": "uuid" }
-  ]
+  "quizzes": [ ... ],
+  "wrongAnswers": [ ... ],
+  "uploadHistory": [ ... ]
 }
 ```
 
----
-
-## 当前项目状态（2026-07-11）
-
-### 已完成
-
-- [x] 需求调研与设计确认
-- [x] 设计文档编写
-- [x] 项目初始化（Vue 3 + Vite + vue-router）
-- [x] 导航栏组件（NavBar.vue）- 玻璃态毛玻璃效果
-- [x] SVG 图标组件（IconBase.vue）
-- [x] 全局样式（main.css）- CSS 变量 + 通用组件类
-- [x] 路由配置（4 个页面路由）
-
-### 进行中
-
-- [ ] 任务 1：页面框架（4 个页面组件 + 路由接入 + 布局）
-  - router/index.js 已配置，但 App.vue/main.js 尚未接入路由
-  - views/ 目录为空，4 个页面组件尚未创建
-  - src/main.js 尚未引入 router
-
-### 待办任务（计划顺序）
-
-| # | 任务 | 说明 |
-|---|------|------|
-| 1 | 项目搭建 + 页面框架 | 初始化项目、路由、4 页面组件、UI 样式（进行中） |
-| 2 | 数据层（localStorage CRUD） | 实现题库/题目/错题本的增删改查与持久化 |
-| 3 | 题库生成（DeepSeek API） | 对接 AI 接口 + 上传/搜索界面 + OCR |
-| 4 | 刷题引擎 | 模拟考试模式、答题卡交互、状态管理 |
-| 5 | 结果页 + 错题本 | 结果展示、解析、错题分组与重做 |
-| 6 | 搜索代理 + 边界处理 | Cloudflare Worker、空状态/错误/加载处理 |
-
----
-
-## 如何开发
-
-```bash
-cd D:\laureli\Documents\learn web\quiz-platform
-npm run dev
-```
-
-开发服务器默认在 `http://localhost:5173` 启动。
+详情见 store.js 中的 useStore() composable。
